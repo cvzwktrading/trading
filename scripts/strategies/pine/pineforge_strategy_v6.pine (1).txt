@@ -1,0 +1,372 @@
+// This Pine Script™ code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © cvzwk
+
+//@version=6
+strategy('cvzwk Ribbon Strategy', overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.04)
+
+///////////////////// Ribbon //////////////////////
+turnMATHR1 = input.bool(true, 'Turn On/OFF - 12 Math', group = 'Ribbon')
+turnMATHR2 = input.bool(true, 'Turn On/OFF - 24 Math', group = 'Ribbon')
+turnMATHR3 = input.bool(true, 'Turn On/OFF - 32 Math', group = 'Ribbon')
+
+// Dynamic history reference (oldest plotted bar / available chart history)
+int totalBars = math.max(10, bar_index + 1)
+
+// Calculate Hull MA Strategy lengths dynamically bounded by chart history (oldest bar)
+hullR1  = math.min(input(4999, title = 'Hull RL 1',  group = 'Ribbon'), totalBars)
+hullR2  = math.min(input(4899, title = 'Hull RL 2',  group = 'Ribbon'), totalBars)
+hullR3  = math.min(input(4799, title = 'Hull RL 3',  group = 'Ribbon'), totalBars)
+hullR4  = math.min(input(4699, title = 'Hull RL 4',  group = 'Ribbon'), totalBars)
+hullR5  = math.min(input(4599, title = 'Hull RL 5',  group = 'Ribbon'), totalBars)
+hullR6  = math.min(input(4499, title = 'Hull RL 6',  group = 'Ribbon'), totalBars)
+hullR7  = math.min(input(4399, title = 'Hull RL 7',  group = 'Ribbon'), totalBars)
+hullR8  = math.min(input(4299, title = 'Hull RL 8',  group = 'Ribbon'), totalBars)
+hullR9  = math.min(input(4199, title = 'Hull RL 9',  group = 'Ribbon'), totalBars)
+hullR10 = math.min(input(4099, title = 'Hull RL 10', group = 'Ribbon'), totalBars)
+hullR11 = math.min(input(3999, title = 'Hull RL 11', group = 'Ribbon'), totalBars)
+hullR12 = math.min(input(3899, title = 'Hull RL 12', group = 'Ribbon'), totalBars)
+hullR13 = math.min(input(3799, title = 'Hull RL 13', group = 'Ribbon'), totalBars)
+hullR14 = math.min(input(3699, title = 'Hull RL 14', group = 'Ribbon'), totalBars)
+hullR15 = math.min(input(3599, title = 'Hull RL 15', group = 'Ribbon'), totalBars)
+hullR16 = math.min(input(3499, title = 'Hull RL 16', group = 'Ribbon'), totalBars)
+hullR17 = math.min(input(3399, title = 'Hull RL 17', group = 'Ribbon'), totalBars)
+hullR18 = math.min(input(3299, title = 'Hull RL 18', group = 'Ribbon'), totalBars)
+hullR19 = math.min(input(3199, title = 'Hull RL 19', group = 'Ribbon'), totalBars)
+hullR20 = math.min(input(3099, title = 'Hull RL 20', group = 'Ribbon'), totalBars)
+hullR21 = math.min(input(2999, title = 'Hull RL 21', group = 'Ribbon'), totalBars)
+hullR22 = math.min(input(2899, title = 'Hull RL 22', group = 'Ribbon'), totalBars)
+hullR23 = math.min(input(2799, title = 'Hull RL 23', group = 'Ribbon'), totalBars)
+hullR24 = math.min(input(2699, title = 'Hull RL 24', group = 'Ribbon'), totalBars)
+hullR25 = math.min(input(2599, title = 'Hull RL 25', group = 'Ribbon'), totalBars)
+hullR26 = math.min(input(2499, title = 'Hull RL 26', group = 'Ribbon'), totalBars)
+hullR27 = math.min(input(2399, title = 'Hull RL 27', group = 'Ribbon'), totalBars)
+hullR28 = math.min(input(2299, title = 'Hull RL 28', group = 'Ribbon'), totalBars)
+hullR29 = math.min(input(2199, title = 'Hull RL 29', group = 'Ribbon'), totalBars)
+hullR30 = math.min(input(2099, title = 'Hull RL 30', group = 'Ribbon'), totalBars)
+hullR31 = math.min(input(1999, title = 'Hull RL 31', group = 'Ribbon'), totalBars)
+hullR32 = math.min(input(1899, title = 'Hull RL 32', group = 'Ribbon'), totalBars)
+
+ssrcr1  = input.source(open, 'Hull RS 1',  group = 'Ribbon')
+ssrcr2  = input.source(open, 'Hull RS 2',  group = 'Ribbon')
+ssrcr3  = input.source(open, 'Hull RS 3',  group = 'Ribbon')
+ssrcr4  = input.source(open, 'Hull RS 4',  group = 'Ribbon')
+ssrcr5  = input.source(open, 'Hull RS 5',  group = 'Ribbon')
+ssrcr6  = input.source(open, 'Hull RS 6',  group = 'Ribbon')
+ssrcr7  = input.source(open, 'Hull RS 7',  group = 'Ribbon')
+ssrcr8  = input.source(open, 'Hull RS 8',  group = 'Ribbon')
+ssrcr9  = input.source(open, 'Hull RS 9',  group = 'Ribbon')
+ssrcr10 = input.source(open, 'Hull RS 10', group = 'Ribbon')
+ssrcr11 = input.source(open, 'Hull RS 11', group = 'Ribbon')
+ssrcr12 = input.source(open, 'Hull RS 12', group = 'Ribbon')
+ssrcr13 = input.source(open, 'Hull RS 13', group = 'Ribbon')
+ssrcr14 = input.source(open, 'Hull RS 14', group = 'Ribbon')
+ssrcr15 = input.source(open, 'Hull RS 15', group = 'Ribbon')
+ssrcr16 = input.source(open, 'Hull RS 16', group = 'Ribbon')
+ssrcr17 = input.source(open, 'Hull RS 17', group = 'Ribbon')
+ssrcr18 = input.source(open, 'Hull RS 18', group = 'Ribbon')
+ssrcr19 = input.source(open, 'Hull RS 19', group = 'Ribbon')
+ssrcr20 = input.source(open, 'Hull RS 20', group = 'Ribbon')
+ssrcr21 = input.source(open, 'Hull RS 21', group = 'Ribbon')
+ssrcr22 = input.source(open, 'Hull RS 22', group = 'Ribbon')
+ssrcr23 = input.source(open, 'Hull RS 23', group = 'Ribbon')
+ssrcr24 = input.source(open, 'Hull RS 24', group = 'Ribbon')
+ssrcr25 = input.source(open, 'Hull RS 25', group = 'Ribbon')
+ssrcr26 = input.source(open, 'Hull RS 26', group = 'Ribbon')
+ssrcr27 = input.source(open, 'Hull RS 27', group = 'Ribbon')
+ssrcr28 = input.source(open, 'Hull RS 28', group = 'Ribbon')
+ssrcr29 = input.source(open, 'Hull RS 29', group = 'Ribbon')
+ssrcr30 = input.source(open, 'Hull RS 30', group = 'Ribbon')
+ssrcr31 = input.source(open, 'Hull RS 31', group = 'Ribbon')
+ssrcr32 = input.source(open, 'Hull RS 32', group = 'Ribbon')
+
+hullMR1  = ta.wma(2 * ta.wma(ssrcr1,  hullR1 / 2)  - ta.wma(ssrcr1,  hullR1),  math.round(math.sqrt(hullR1)))
+hullMR2  = ta.wma(2 * ta.wma(ssrcr2,  hullR2 / 2)  - ta.wma(ssrcr2,  hullR2),  math.round(math.sqrt(hullR2)))
+hullMR3  = ta.wma(2 * ta.wma(ssrcr3,  hullR3 / 2)  - ta.wma(ssrcr3,  hullR3),  math.round(math.sqrt(hullR3)))
+hullMR4  = ta.wma(2 * ta.wma(ssrcr4,  hullR4 / 2)  - ta.wma(ssrcr4,  hullR4),  math.round(math.sqrt(hullR4)))
+hullMR5  = ta.wma(2 * ta.wma(ssrcr5,  hullR5 / 2)  - ta.wma(ssrcr5,  hullR5),  math.round(math.sqrt(hullR5)))
+hullMR6  = ta.wma(2 * ta.wma(ssrcr6,  hullR6 / 2)  - ta.wma(ssrcr6,  hullR6),  math.round(math.sqrt(hullR6)))
+hullMR7  = ta.wma(2 * ta.wma(ssrcr7,  hullR7 / 2)  - ta.wma(ssrcr7,  hullR7),  math.round(math.sqrt(hullR7)))
+hullMR8  = ta.wma(2 * ta.wma(ssrcr8,  hullR8 / 2)  - ta.wma(ssrcr8,  hullR8),  math.round(math.sqrt(hullR8)))
+hullMR9  = ta.wma(2 * ta.wma(ssrcr9,  hullR9 / 2)  - ta.wma(ssrcr9,  hullR9),  math.round(math.sqrt(hullR9)))
+hullMR10 = ta.wma(2 * ta.wma(ssrcr10, hullR10 / 2) - ta.wma(ssrcr10, hullR10), math.round(math.sqrt(hullR10)))
+hullMR11 = ta.wma(2 * ta.wma(ssrcr11, hullR11 / 2) - ta.wma(ssrcr11, hullR11), math.round(math.sqrt(hullR11)))
+hullMR12 = ta.wma(2 * ta.wma(ssrcr12, hullR12 / 2) - ta.wma(ssrcr12, hullR12), math.round(math.sqrt(hullR12)))
+hullMR13 = ta.wma(2 * ta.wma(ssrcr13, hullR13 / 2) - ta.wma(ssrcr13, hullR13), math.round(math.sqrt(hullR13)))
+hullMR14 = ta.wma(2 * ta.wma(ssrcr14, hullR14 / 2) - ta.wma(ssrcr14, hullR14), math.round(math.sqrt(hullR14)))
+hullMR15 = ta.wma(2 * ta.wma(ssrcr15, hullR15 / 2) - ta.wma(ssrcr15, hullR15), math.round(math.sqrt(hullR15)))
+hullMR16 = ta.wma(2 * ta.wma(ssrcr16, hullR16 / 2) - ta.wma(ssrcr16, hullR16), math.round(math.sqrt(hullR16)))
+hullMR17 = ta.wma(2 * ta.wma(ssrcr17, hullR17 / 2) - ta.wma(ssrcr17, hullR17), math.round(math.sqrt(hullR17)))
+hullMR18 = ta.wma(2 * ta.wma(ssrcr18, hullR18 / 2) - ta.wma(ssrcr18, hullR18), math.round(math.sqrt(hullR18)))
+hullMR19 = ta.wma(2 * ta.wma(ssrcr19, hullR19 / 2) - ta.wma(ssrcr19, hullR19), math.round(math.sqrt(hullR19)))
+hullMR20 = ta.wma(2 * ta.wma(ssrcr20, hullR20 / 2) - ta.wma(ssrcr20, hullR20), math.round(math.sqrt(hullR20)))
+hullMR21 = ta.wma(2 * ta.wma(ssrcr21, hullR21 / 2) - ta.wma(ssrcr21, hullR21), math.round(math.sqrt(hullR21)))
+hullMR22 = ta.wma(2 * ta.wma(ssrcr22, hullR22 / 2) - ta.wma(ssrcr22, hullR22), math.round(math.sqrt(hullR22)))
+hullMR23 = ta.wma(2 * ta.wma(ssrcr23, hullR23 / 2) - ta.wma(ssrcr23, hullR23), math.round(math.sqrt(hullR23)))
+hullMR24 = ta.wma(2 * ta.wma(ssrcr24, hullR24 / 2) - ta.wma(ssrcr24, hullR24), math.round(math.sqrt(hullR24)))
+hullMR25 = ta.wma(2 * ta.wma(ssrcr25, hullR25 / 2) - ta.wma(ssrcr25, hullR25), math.round(math.sqrt(hullR25)))
+hullMR26 = ta.wma(2 * ta.wma(ssrcr26, hullR26 / 2) - ta.wma(ssrcr26, hullR26), math.round(math.sqrt(hullR26)))
+hullMR27 = ta.wma(2 * ta.wma(ssrcr27, hullR27 / 2) - ta.wma(ssrcr27, hullR27), math.round(math.sqrt(hullR27)))
+hullMR28 = ta.wma(2 * ta.wma(ssrcr28, hullR28 / 2) - ta.wma(ssrcr28, hullR28), math.round(math.sqrt(hullR28)))
+hullMR29 = ta.wma(2 * ta.wma(ssrcr29, hullR29 / 2) - ta.wma(ssrcr29, hullR29), math.round(math.sqrt(hullR29)))
+hullMR30 = ta.wma(2 * ta.wma(ssrcr30, hullR30 / 2) - ta.wma(ssrcr30, hullR30), math.round(math.sqrt(hullR30)))
+hullMR31 = ta.wma(2 * ta.wma(ssrcr31, hullR31 / 2) - ta.wma(ssrcr31, hullR31), math.round(math.sqrt(hullR31)))
+hullMR32 = ta.wma(2 * ta.wma(ssrcr32, hullR32 / 2) - ta.wma(ssrcr32, hullR32), math.round(math.sqrt(hullR32)))
+
+// Calculate COVWMA Strategy lengths dynamically bounded by chart history (oldest bar)
+covwmaR1  = math.min(input(2999, title = 'COVWMA RL 1',  group = 'Ribbon'), totalBars)
+covwmaR2  = math.min(input(2899, title = 'COVWMA RL 2',  group = 'Ribbon'), totalBars)
+covwmaR3  = math.min(input(2799, title = 'COVWMA RL 3',  group = 'Ribbon'), totalBars)
+covwmaR4  = math.min(input(2699, title = 'COVWMA RL 4',  group = 'Ribbon'), totalBars)
+covwmaR5  = math.min(input(2599, title = 'COVWMA RL 5',  group = 'Ribbon'), totalBars)
+covwmaR6  = math.min(input(2499, title = 'COVWMA RL 6',  group = 'Ribbon'), totalBars)
+covwmaR7  = math.min(input(2399, title = 'COVWMA RL 7',  group = 'Ribbon'), totalBars)
+covwmaR8  = math.min(input(2299, title = 'COVWMA RL 8',  group = 'Ribbon'), totalBars)
+covwmaR9  = math.min(input(2199, title = 'COVWMA RL 9',  group = 'Ribbon'), totalBars)
+covwmaR10 = math.min(input(2099, title = 'COVWMA RL 10', group = 'Ribbon'), totalBars)
+covwmaR11 = math.min(input(1999, title = 'COVWMA RL 11', group = 'Ribbon'), totalBars)
+covwmaR12 = math.min(input(1899, title = 'COVWMA RL 12', group = 'Ribbon'), totalBars)
+covwmaR13 = math.min(input(1799, title = 'COVWMA RL 13', group = 'Ribbon'), totalBars)
+covwmaR14 = math.min(input(1699, title = 'COVWMA RL 14', group = 'Ribbon'), totalBars)
+covwmaR15 = math.min(input(1599, title = 'COVWMA RL 15', group = 'Ribbon'), totalBars)
+covwmaR16 = math.min(input(1499, title = 'COVWMA RL 16', group = 'Ribbon'), totalBars)
+covwmaR17 = math.min(input(1399, title = 'COVWMA RL 17', group = 'Ribbon'), totalBars)
+covwmaR18 = math.min(input(1299, title = 'COVWMA RL 18', group = 'Ribbon'), totalBars)
+covwmaR19 = math.min(input(1999, title = 'COVWMA RL 19', group = 'Ribbon'), totalBars)
+covwmaR20 = math.min(input(999,  title = 'COVWMA RL 20', group = 'Ribbon'), totalBars)
+covwmaR21 = math.min(input(899,  title = 'COVWMA RL 21', group = 'Ribbon'), totalBars)
+covwmaR22 = math.min(input(799,  title = 'COVWMA RL 22', group = 'Ribbon'), totalBars)
+covwmaR23 = math.min(input(699,  title = 'COVWMA RL 23', group = 'Ribbon'), totalBars)
+covwmaR24 = math.min(input(599,  title = 'COVWMA RL 24', group = 'Ribbon'), totalBars)
+covwmaR25 = math.min(input(499,  title = 'COVWMA RL 25', group = 'Ribbon'), totalBars)
+covwmaR26 = math.min(input(399,  title = 'COVWMA RL 26', group = 'Ribbon'), totalBars)
+covwmaR27 = math.min(input(299,  title = 'COVWMA RL 27', group = 'Ribbon'), totalBars)
+covwmaR28 = math.min(input(199,  title = 'COVWMA RL 28', group = 'Ribbon'), totalBars)
+covwmaR29 = math.min(input(99,   title = 'COVWMA RL 29', group = 'Ribbon'), totalBars)
+covwmaR30 = math.min(input(88,   title = 'COVWMA RL 30', group = 'Ribbon'), totalBars)
+covwmaR31 = math.min(input(77,   title = 'COVWMA RL 31', group = 'Ribbon'), totalBars)
+covwmaR32 = math.min(input(66,   title = 'COVWMA RL 32', group = 'Ribbon'), totalBars)
+
+csrcr1  = input.source(open, 'COVWMA RS 1',  group = 'Ribbon')
+csrcr2  = input.source(open, 'COVWMA RS 2',  group = 'Ribbon')
+csrcr3  = input.source(open, 'COVWMA RS 3',  group = 'Ribbon')
+csrcr4  = input.source(open, 'COVWMA RS 4',  group = 'Ribbon')
+csrcr5  = input.source(open, 'COVWMA RS 5',  group = 'Ribbon')
+csrcr6  = input.source(open, 'COVWMA RS 6',  group = 'Ribbon')
+csrcr7  = input.source(open, 'COVWMA RS 7',  group = 'Ribbon')
+csrcr8  = input.source(open, 'COVWMA RS 8',  group = 'Ribbon')
+csrcr9  = input.source(open, 'COVWMA RS 9',  group = 'Ribbon')
+csrcr10 = input.source(open, 'COVWMA RS 10', group = 'Ribbon')
+csrcr11 = input.source(open, 'COVWMA RS 11', group = 'Ribbon')
+csrcr12 = input.source(open, 'COVWMA RS 12', group = 'Ribbon')
+csrcr13 = input.source(open, 'COVWMA RS 13', group = 'Ribbon')
+csrcr14 = input.source(open, 'COVWMA RS 14', group = 'Ribbon')
+csrcr15 = input.source(open, 'COVWMA RS 15', group = 'Ribbon')
+csrcr16 = input.source(open, 'COVWMA RS 16', group = 'Ribbon')
+csrcr17 = input.source(open, 'COVWMA RS 17', group = 'Ribbon')
+csrcr18 = input.source(open, 'COVWMA RS 18', group = 'Ribbon')
+csrcr19 = input.source(open, 'COVWMA RS 19', group = 'Ribbon')
+csrcr20 = input.source(open, 'COVWMA RS 20', group = 'Ribbon')
+csrcr21 = input.source(open, 'COVWMA RS 21', group = 'Ribbon')
+csrcr22 = input.source(open, 'COVWMA RS 22', group = 'Ribbon')
+csrcr23 = input.source(open, 'COVWMA RS 23', group = 'Ribbon')
+csrcr24 = input.source(open, 'COVWMA RS 24', group = 'Ribbon')
+csrcr25 = input.source(open, 'COVWMA RS 25', group = 'Ribbon')
+csrcr26 = input.source(open, 'COVWMA RS 26', group = 'Ribbon')
+csrcr27 = input.source(open, 'COVWMA RS 27', group = 'Ribbon')
+csrcr28 = input.source(open, 'COVWMA RS 28', group = 'Ribbon')
+csrcr29 = input.source(open, 'COVWMA RS 29', group = 'Ribbon')
+csrcr30 = input.source(open, 'COVWMA RS 30', group = 'Ribbon')
+csrcr31 = input.source(open, 'COVWMA RS 31', group = 'Ribbon')
+csrcr32 = input.source(open, 'COVWMA RS 32', group = 'Ribbon')
+
+stsrcRIBBON = input.source(open, 'COVWMA Sums StDev Source', group = 'Ribbon')
+
+covsR1  = turnMATHR1 ? csrcr1  * ta.stdev(csrcr1,  covwmaR1)  : na
+covsR2  = turnMATHR1 ? csrcr2  * ta.stdev(csrcr2,  covwmaR2)  : na
+covsR3  = turnMATHR1 ? csrcr3  * ta.stdev(csrcr3,  covwmaR3)  : na
+covsR4  = turnMATHR1 ? csrcr4  * ta.stdev(csrcr4,  covwmaR4)  : na
+covsR5  = turnMATHR1 ? csrcr5  * ta.stdev(csrcr5,  covwmaR5)  : na
+covsR6  = turnMATHR1 ? csrcr6  * ta.stdev(csrcr6,  covwmaR6)  : na
+covsR7  = turnMATHR1 ? csrcr7  * ta.stdev(csrcr7,  covwmaR7)  : na
+covsR8  = turnMATHR1 ? csrcr8  * ta.stdev(csrcr8,  covwmaR8)  : na
+covsR9  = turnMATHR1 ? csrcr9  * ta.stdev(csrcr9,  covwmaR9)  : na
+covsR10 = turnMATHR1 ? csrcr10 * ta.stdev(csrcr10, covwmaR10) : na
+covsR11 = turnMATHR1 ? csrcr11 * ta.stdev(csrcr11, covwmaR11) : na
+covsR12 = turnMATHR1 ? csrcr12 * ta.stdev(csrcr12, covwmaR12) : na
+covsR13 = turnMATHR1 ? csrcr13 * ta.stdev(csrcr13, covwmaR13) : na
+covsR14 = turnMATHR1 ? csrcr14 * ta.stdev(csrcr14, covwmaR14) : na
+covsR15 = turnMATHR1 ? csrcr15 * ta.stdev(csrcr15, covwmaR15) : na
+covsR16 = turnMATHR1 ? csrcr16 * ta.stdev(csrcr16, covwmaR16) : na
+covsR17 = turnMATHR1 ? csrcr17 * ta.stdev(csrcr17, covwmaR17) : na
+covsR18 = turnMATHR1 ? csrcr18 * ta.stdev(csrcr18, covwmaR18) : na
+covsR19 = turnMATHR1 ? csrcr19 * ta.stdev(csrcr19, covwmaR19) : na
+covsR20 = turnMATHR1 ? csrcr20 * ta.stdev(csrcr20, covwmaR20) : na
+covsR21 = turnMATHR1 ? csrcr21 * ta.stdev(csrcr21, covwmaR21) : na
+covsR22 = turnMATHR1 ? csrcr22 * ta.stdev(csrcr22, covwmaR22) : na
+covsR23 = turnMATHR1 ? csrcr23 * ta.stdev(csrcr23, covwmaR23) : na
+covsR24 = turnMATHR1 ? csrcr24 * ta.stdev(csrcr24, covwmaR24) : na
+covsR25 = turnMATHR1 ? csrcr25 * ta.stdev(csrcr25, covwmaR25) : na
+covsR26 = turnMATHR1 ? csrcr26 * ta.stdev(csrcr26, covwmaR26) : na
+covsR27 = turnMATHR1 ? csrcr27 * ta.stdev(csrcr27, covwmaR27) : na
+covsR28 = turnMATHR1 ? csrcr28 * ta.stdev(csrcr28, covwmaR28) : na
+covsR29 = turnMATHR1 ? csrcr29 * ta.stdev(csrcr29, covwmaR29) : na
+covsR30 = turnMATHR1 ? csrcr30 * ta.stdev(csrcr30, covwmaR30) : na
+covsR31 = turnMATHR1 ? csrcr31 * ta.stdev(csrcr31, covwmaR31) : na
+covsR32 = turnMATHR1 ? csrcr32 * ta.stdev(csrcr32, covwmaR32) : na
+
+covwmaRB1  = turnMATHR1 ? math.sum(covsR1,  covwmaR1)  / math.sum(ta.stdev(stsrcRIBBON, covwmaR1),  covwmaR1)  : na
+covwmaRB2  = turnMATHR1 ? math.sum(covsR2,  covwmaR2)  / math.sum(ta.stdev(stsrcRIBBON, covwmaR2),  covwmaR2)  : na
+covwmaRB3  = turnMATHR1 ? math.sum(covsR3,  covwmaR3)  / math.sum(ta.stdev(stsrcRIBBON, covwmaR3),  covwmaR3)  : na
+covwmaRB4  = turnMATHR1 ? math.sum(covsR4,  covwmaR4)  / math.sum(ta.stdev(stsrcRIBBON, covwmaR4),  covwmaR4)  : na
+covwmaRB5  = turnMATHR1 ? math.sum(covsR5,  covwmaR5)  / math.sum(ta.stdev(stsrcRIBBON, covwmaR5),  covwmaR5)  : na
+covwmaRB6  = turnMATHR1 ? math.sum(covsR6,  covwmaR6)  / math.sum(ta.stdev(stsrcRIBBON, covwmaR6),  covwmaR6)  : na
+covwmaRB7  = turnMATHR1 ? math.sum(covsR7,  covwmaR7)  / math.sum(ta.stdev(stsrcRIBBON, covwmaR7),  covwmaR7)  : na
+covwmaRB8  = turnMATHR1 ? math.sum(covsR8,  covwmaR8)  / math.sum(ta.stdev(stsrcRIBBON, covwmaR8),  covwmaR8)  : na
+covwmaRB9  = turnMATHR1 ? math.sum(covsR9,  covwmaR9)  / math.sum(ta.stdev(stsrcRIBBON, covwmaR9),  covwmaR9)  : na
+covwmaRB10 = turnMATHR1 ? math.sum(covsR10, covwmaR10) / math.sum(ta.stdev(stsrcRIBBON, covwmaR10), covwmaR10) : na
+covwmaRB11 = turnMATHR1 ? math.sum(covsR11, covwmaR11) / math.sum(ta.stdev(stsrcRIBBON, covwmaR11), covwmaR11) : na
+covwmaRB12 = turnMATHR1 ? math.sum(covsR12, covwmaR12) / math.sum(ta.stdev(stsrcRIBBON, covwmaR12), covwmaR12) : na
+covwmaRB13 = turnMATHR1 ? math.sum(covsR13, covwmaR13) / math.sum(ta.stdev(stsrcRIBBON, covwmaR13), covwmaR13) : na
+covwmaRB14 = turnMATHR1 ? math.sum(covsR14, covwmaR14) / math.sum(ta.stdev(stsrcRIBBON, covwmaR14), covwmaR14) : na
+covwmaRB15 = turnMATHR1 ? math.sum(covsR15, covwmaR15) / math.sum(ta.stdev(stsrcRIBBON, covwmaR15), covwmaR15) : na
+covwmaRB16 = turnMATHR1 ? math.sum(covsR16, covwmaR16) / math.sum(ta.stdev(stsrcRIBBON, covwmaR16), covwmaR16) : na
+covwmaRB17 = turnMATHR1 ? math.sum(covsR17, covwmaR17) / math.sum(ta.stdev(stsrcRIBBON, covwmaR17), covwmaR17) : na
+covwmaRB18 = turnMATHR1 ? math.sum(covsR18, covwmaR18) / math.sum(ta.stdev(stsrcRIBBON, covwmaR18), covwmaR18) : na
+covwmaRB19 = turnMATHR1 ? math.sum(covsR19, covwmaR19) / math.sum(ta.stdev(stsrcRIBBON, covwmaR19), covwmaR19) : na
+covwmaRB20 = turnMATHR1 ? math.sum(covsR20, covwmaR20) / math.sum(ta.stdev(stsrcRIBBON, covwmaR20), covwmaR20) : na
+covwmaRB21 = turnMATHR1 ? math.sum(covsR21, covwmaR21) / math.sum(ta.stdev(stsrcRIBBON, covwmaR21), covwmaR21) : na
+covwmaRB22 = turnMATHR1 ? math.sum(covsR22, covwmaR22) / math.sum(ta.stdev(stsrcRIBBON, covwmaR22), covwmaR22) : na
+covwmaRB23 = turnMATHR1 ? math.sum(covsR23, covwmaR23) / math.sum(ta.stdev(stsrcRIBBON, covwmaR23), covwmaR23) : na
+covwmaRB24 = turnMATHR1 ? math.sum(covsR24, covwmaR24) / math.sum(ta.stdev(stsrcRIBBON, covwmaR24), covwmaR24) : na
+covwmaRB25 = turnMATHR1 ? math.sum(covsR25, covwmaR25) / math.sum(ta.stdev(stsrcRIBBON, covwmaR25), covwmaR25) : na
+covwmaRB26 = turnMATHR1 ? math.sum(covsR26, covwmaR26) / math.sum(ta.stdev(stsrcRIBBON, covwmaR26), covwmaR26) : na
+covwmaRB27 = turnMATHR1 ? math.sum(covsR27, covwmaR27) / math.sum(ta.stdev(stsrcRIBBON, covwmaR27), covwmaR27) : na
+covwmaRB28 = turnMATHR1 ? math.sum(covsR28, covwmaR28) / math.sum(ta.stdev(stsrcRIBBON, covwmaR28), covwmaR28) : na
+covwmaRB29 = turnMATHR1 ? math.sum(covsR29, covwmaR29) / math.sum(ta.stdev(stsrcRIBBON, covwmaR29), covwmaR29) : na
+covwmaRB30 = turnMATHR1 ? math.sum(covsR30, covwmaR30) / math.sum(ta.stdev(stsrcRIBBON, covwmaR30), covwmaR30) : na
+covwmaRB31 = turnMATHR1 ? math.sum(covsR31, covwmaR31) / math.sum(ta.stdev(stsrcRIBBON, covwmaR31), covwmaR31) : na
+covwmaRB32 = turnMATHR1 ? math.sum(covsR32, covwmaR32) / math.sum(ta.stdev(stsrcRIBBON, covwmaR32), covwmaR32) : na
+
+// Custom Average Smoother
+HVWMAR1  = turnMATHR1 ? (hullMR1  + covwmaRB1)  / 2 : na
+HVWMAR2  = turnMATHR1 ? (hullMR2  + covwmaRB2)  / 2 : na
+HVWMAR3  = turnMATHR1 ? (hullMR3  + covwmaRB3)  / 2 : na
+HVWMAR4  = turnMATHR1 ? (hullMR4  + covwmaRB4)  / 2 : na
+HVWMAR5  = turnMATHR1 ? (hullMR5  + covwmaRB5)  / 2 : na
+HVWMAR6  = turnMATHR1 ? (hullMR6  + covwmaRB6)  / 2 : na
+HVWMAR7  = turnMATHR1 ? (hullMR7  + covwmaRB7)  / 2 : na
+HVWMAR8  = turnMATHR1 ? (hullMR8  + covwmaRB8)  / 2 : na
+HVWMAR9  = turnMATHR1 ? (hullMR9  + covwmaRB9)  / 2 : na
+HVWMAR10 = turnMATHR1 ? (hullMR10 + covwmaRB10) / 2 : na
+HVWMAR11 = turnMATHR1 ? (hullMR11 + covwmaRB11) / 2 : na
+HVWMAR12 = turnMATHR1 ? (hullMR12 + covwmaRB12) / 2 : na
+HVWMAR13 = turnMATHR2 ? (hullMR13 + covwmaRB13) / 2 : na
+HVWMAR14 = turnMATHR2 ? (hullMR14 + covwmaRB14) / 2 : na
+HVWMAR15 = turnMATHR2 ? (hullMR15 + covwmaRB15) / 2 : na
+HVWMAR16 = turnMATHR2 ? (hullMR16 + covwmaRB16) / 2 : na
+HVWMAR17 = turnMATHR2 ? (hullMR17 + covwmaRB17) / 2 : na
+HVWMAR18 = turnMATHR2 ? (hullMR18 + covwmaRB18) / 2 : na
+HVWMAR19 = turnMATHR2 ? (hullMR19 + covwmaRB19) / 2 : na
+HVWMAR20 = turnMATHR2 ? (hullMR20 + covwmaRB20) / 2 : na
+HVWMAR21 = turnMATHR2 ? (hullMR21 + covwmaRB21) / 2 : na
+HVWMAR22 = turnMATHR2 ? (hullMR22 + covwmaRB22) / 2 : na
+HVWMAR23 = turnMATHR2 ? (hullMR23 + covwmaRB23) / 2 : na
+HVWMAR24 = turnMATHR2 ? (hullMR24 + covwmaRB24) / 2 : na
+HVWMAR25 = turnMATHR3 ? (hullMR25 + covwmaRB25) / 2 : na
+HVWMAR26 = turnMATHR3 ? (hullMR26 + covwmaRB26) / 2 : na
+HVWMAR27 = turnMATHR3 ? (hullMR27 + covwmaRB27) / 2 : na
+HVWMAR28 = turnMATHR3 ? (hullMR28 + covwmaRB28) / 2 : na
+HVWMAR29 = turnMATHR3 ? (hullMR29 + covwmaRB29) / 2 : na
+HVWMAR30 = turnMATHR3 ? (hullMR30 + covwmaRB30) / 2 : na
+HVWMAR31 = turnMATHR3 ? (hullMR31 + covwmaRB31) / 2 : na
+HVWMAR32 = turnMATHR3 ? (hullMR32 + covwmaRB32) / 2 : na
+
+// ╔══════════════════════════════════════╗
+// ║                                      ║
+// ║            Colors                    ║
+// ║                                      ║
+// ╚══════════════════════════════════════╝
+AQUA    = #00FFFF
+BLACK   = #000000
+BLUE    = #0000FF
+FUCHSIA = #FF00FF
+GRAY    = #808080
+GREEN   = #008000
+LIME    = #00FF00
+MAROON  = #800000
+NAVY    = #000080
+OLIVE   = #808000
+ORANGE  = #FF7F00
+PURPLE  = #800080
+RUBI    = #FF0000
+SILVER  = #C0C0C0
+TEAL    = #008080
+YELLOWG = #FFD770
+YELLOW  = #FFD700
+WHITE   = #FFFFFF
+
+// ╔══════════════════════════════════════╗
+// ║                                      ║
+// ║            functions                 ║
+// ║                                      ║
+// ╚══════════════════════════════════════╝
+maColor(_ma, _maRef) =>
+    diffMA = ta.change(_ma)
+    macol  = diffMA >= 0 and _ma > _maRef ? RUBI : diffMA < 0 and _ma > _maRef ? WHITE : diffMA <= 0 and _ma < _maRef ? FUCHSIA : diffMA >= 0 and _ma < _maRef ? RUBI : GRAY
+    macol
+
+// Plotting
+plot(turnMATHR1 ? HVWMAR1  : na, color = maColor(HVWMAR1,  HVWMAR32), linewidth = 2, title = 'HCOVWMA R 1')
+plot(turnMATHR1 ? HVWMAR2  : na, color = maColor(HVWMAR2,  HVWMAR32), linewidth = 2, title = 'HCOVWMA R 2')
+plot(turnMATHR1 ? HVWMAR3  : na, color = maColor(HVWMAR3,  HVWMAR32), linewidth = 2, title = 'HCOVWMA R 3')
+plot(turnMATHR1 ? HVWMAR4  : na, color = maColor(HVWMAR4,  HVWMAR32), linewidth = 2, title = 'HCOVWMA R 4')
+plot(turnMATHR1 ? HVWMAR5  : na, color = maColor(HVWMAR5,  HVWMAR32), linewidth = 2, title = 'HCOVWMA R 5')
+plot(turnMATHR1 ? HVWMAR6  : na, color = maColor(HVWMAR6,  HVWMAR32), linewidth = 2, title = 'HCOVWMA R 6')
+plot(turnMATHR1 ? HVWMAR7  : na, color = maColor(HVWMAR7,  HVWMAR32), linewidth = 2, title = 'HCOVWMA R 7')
+plot(turnMATHR1 ? HVWMAR8  : na, color = maColor(HVWMAR8,  HVWMAR32), linewidth = 2, title = 'HCOVWMA R 8')
+plot(turnMATHR1 ? HVWMAR9  : na, color = maColor(HVWMAR9,  HVWMAR32), linewidth = 2, title = 'HCOVWMA R 9')
+plot(turnMATHR1 ? HVWMAR10 : na, color = maColor(HVWMAR10, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 10')
+plot(turnMATHR1 ? HVWMAR11 : na, color = maColor(HVWMAR11, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 11')
+plot(turnMATHR1 ? HVWMAR12 : na, color = maColor(HVWMAR12, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 12')
+plot(turnMATHR2 ? HVWMAR13 : na, color = maColor(HVWMAR13, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 13')
+plot(turnMATHR2 ? HVWMAR14 : na, color = maColor(HVWMAR14, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 14')
+plot(turnMATHR2 ? HVWMAR15 : na, color = maColor(HVWMAR15, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 15')
+plot(turnMATHR2 ? HVWMAR16 : na, color = maColor(HVWMAR16, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 16')
+plot(turnMATHR2 ? HVWMAR17 : na, color = maColor(HVWMAR17, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 17')
+plot(turnMATHR2 ? HVWMAR18 : na, color = maColor(HVWMAR18, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 18')
+plot(turnMATHR2 ? HVWMAR19 : na, color = maColor(HVWMAR19, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 19')
+plot(turnMATHR2 ? HVWMAR20 : na, color = maColor(HVWMAR20, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 20')
+plot(turnMATHR2 ? HVWMAR21 : na, color = maColor(HVWMAR21, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 21')
+plot(turnMATHR2 ? HVWMAR22 : na, color = maColor(HVWMAR22, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 22')
+plot(turnMATHR2 ? HVWMAR23 : na, color = maColor(HVWMAR23, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 23')
+plot(turnMATHR2 ? HVWMAR24 : na, color = maColor(HVWMAR24, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 24')
+plot(turnMATHR3 ? HVWMAR25 : na, color = maColor(HVWMAR25, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 25')
+plot(turnMATHR3 ? HVWMAR26 : na, color = maColor(HVWMAR26, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 26')
+plot(turnMATHR3 ? HVWMAR27 : na, color = maColor(HVWMAR27, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 27')
+plot(turnMATHR3 ? HVWMAR28 : na, color = maColor(HVWMAR28, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 28')
+plot(turnMATHR3 ? HVWMAR29 : na, color = maColor(HVWMAR29, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 29')
+plot(turnMATHR3 ? HVWMAR30 : na, color = maColor(HVWMAR30, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 30')
+plot(turnMATHR3 ? HVWMAR31 : na, color = maColor(HVWMAR31, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 31')
+plot(turnMATHR3 ? HVWMAR32 : na, color = maColor(HVWMAR32, HVWMAR32), linewidth = 2, title = 'HCOVWMA R 32')
+
+///////////////////// High Win-Rate Strategy Execution //////////////////////
+useStrategy = input.bool(true, 'Enable Strategy Execution', group = 'Strategy Settings')
+tpPerc      = input.float(1.2, 'Take Profit (%)', group = 'Strategy Settings')
+slPerc      = input.float(0.8, 'Stop Loss (%)', group = 'Strategy Settings')
+
+// High probability alignment conditions using existing ribbon lines without altering core math
+bullishAlignment = HVWMAR1 > HVWMAR32 and HVWMAR6 > HVWMAR32 and HVWMAR12 > HVWMAR32
+bearishAlignment = HVWMAR1 < HVWMAR32 and HVWMAR6 < HVWMAR32 and HVWMAR12 < HVWMAR32
+
+longCondition  = useStrategy and ta.crossover(HVWMAR1, HVWMAR32) and bullishAlignment
+shortCondition = useStrategy and ta.crossunder(HVWMAR1, HVWMAR32) and bearishAlignment
+
+if (longCondition)
+    strategy.entry('Long', strategy.long)
+
+if (shortCondition)
+    strategy.entry('Short', strategy.short)
+
+// Risk Management for high win-rate targeting
+strategy.exit('Long Exit', 'Long', profit = close * tpPerc / 100 / syminfo.mintick, loss = close * slPerc / 100 / syminfo.mintick)
+strategy.exit('Short Exit', 'Short', profit = close * tpPerc / 100 / syminfo.mintick, loss = close * slPerc / 100 / syminfo.mintick)
