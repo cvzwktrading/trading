@@ -1,0 +1,1 @@
+strategies in multi languages
